@@ -15,8 +15,8 @@ Use it for brand monitoring, social listening, influencer research, ad intellige
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [TikTok Post API](#tiktok-post-api) | `/v2/tiktok/post/info` | 1 | One TikTok video. query is the full video URL, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. The response includes the description, author, cover, duration, music, and the counts the page publishes. |
-| [TikTok User Info API](#tiktok-user-info-api) | `/v2/tiktok/user/info` | 1 | One TikTok profile. query is a handle, @handle, or the profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is not a handle. The response includes the name, bio, website, followers, following, likes, and video count. |
+| [TikTok Post API](#tiktok-post-api) | `/v2/tiktok/post/info` | 100 | One TikTok video. query is the full video URL, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. The response includes the description, author, cover, duration, music, and the counts the page publishes. |
+| [TikTok User Info API](#tiktok-user-info-api) | `/v2/tiktok/user/info` | 100 | One TikTok profile. query is a handle, @handle, or the profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is not a handle. The response includes the name, bio, website, followers, following, likes, and video count. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 One TikTok video. query is the full video URL, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. The response includes the description, author, cover, duration, music, and the counts the page publishes.
 
-`GET | POST https://api.piloterr.com/v2/tiktok/post/info` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/tiktok/post/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -171,7 +171,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 One TikTok profile. query is a handle, @handle, or the profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is not a handle. The response includes the name, bio, website, followers, following, likes, and video count.
 
-`GET | POST https://api.piloterr.com/v2/tiktok/user/info` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/tiktok/user/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -325,7 +325,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/tiktok/post/info` **1**, `/v2/tiktok/user/info` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/tiktok/post/info` **100**, `/v2/tiktok/user/info` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the TikTok API return?
 
