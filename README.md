@@ -8,15 +8,15 @@
 
 The **Piloterr TikTok Scraper API** lets you extract public data from TikTok as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **TikTok Post API** — One TikTok video.
-- **TikTok User Info API** — One TikTok profile.
+- **TikTok Post API** — TikTok video API: get one TikTok video from its full URL, with description, author, cover image, duration, music and the counts shown on the page.
+- **TikTok User Info API** — TikTok profile API: get one TikTok profile by handle, @handle or profile URL, with name, bio, website, followers, following, likes and video count.
 
 Use it for brand monitoring, social listening, influencer research, ad intelligence or content analytics on public data.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [TikTok Post API](#tiktok-post-api) | `/v2/tiktok/post/info` | 100 | One TikTok video. query is the full video URL, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. The response includes the description, author, cover, duration, music, and the counts the page publishes. |
-| [TikTok User Info API](#tiktok-user-info-api) | `/v2/tiktok/user/info` | 100 | One TikTok profile. query is a handle, @handle, or the profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is not a handle. The response includes the name, bio, website, followers, following, likes, and video count. |
+| [TikTok Post API](#tiktok-post-api) | `/v2/tiktok/post/info` | 100 | TikTok video API |
+| [TikTok User Info API](#tiktok-user-info-api) | `/v2/tiktok/user/info` | 100 | TikTok profile API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## TikTok Post API
 
-One TikTok video. query is the full video URL, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. The response includes the description, author, cover, duration, music, and the counts the page publishes.
+TikTok video API: get one TikTok video from its full URL, with description, author, cover image, duration, music and the counts shown on the page.
 
 `GET | POST https://api.piloterr.com/v2/tiktok/post/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -169,7 +169,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## TikTok User Info API
 
-One TikTok profile. query is a handle, @handle, or the profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is not a handle. The response includes the name, bio, website, followers, following, likes, and video count.
+TikTok profile API: get one TikTok profile by handle, @handle or profile URL, with name, bio, website, followers, following, likes and video count.
 
 `GET | POST https://api.piloterr.com/v2/tiktok/user/info` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -312,6 +312,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — TikTok plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
