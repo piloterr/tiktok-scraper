@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node post_info.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294",
+  "query": "https://www.tiktok.com/@nasa/video/7679483952507276558",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tiktok/post/info?${params}`, {

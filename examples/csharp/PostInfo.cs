@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294");
+    "query=" + Uri.EscapeDataString("https://www.tiktok.com/@nasa/video/7679483952507276558");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/tiktok/post/info?" + query);
 var body = await response.Content.ReadAsStringAsync();

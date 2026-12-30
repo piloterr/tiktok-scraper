@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="TikTok Scraper API by Piloterr – scrape TikTok data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tiktok-scraper"><img src="images/banner.png" alt="TikTok Scraper API by Piloterr – scrape TikTok data as JSON" width="100%"></a>
 </p>
 
 # TikTok Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tiktok-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr TikTok Scraper API** lets you extract public data from TikTok as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
@@ -33,7 +33,7 @@ Use it for brand monitoring, social listening, influencer research, ad intellige
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tiktok-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -55,8 +55,8 @@ TikTok video API: get one TikTok video from its full URL, with description, auth
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full video URL on tiktok.com, /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. Default is empty, which is rejected. Example: https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed video. Default false. Example: false |
+| `query` | string | ✅ | Full video URL on tiktok.com, in the form /@handle/video/{id}. A profile URL belongs on /v2/tiktok/user/info. |
+| `return_page_source` | boolean | — | Return the page HTML instead of the parsed video. Default false. |
 
 ### Python example
 
@@ -69,7 +69,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/tiktok/post/info",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294",
+        "query": "https://www.tiktok.com/@nasa/video/7679483952507276558",
     },
     timeout=120,
 )
@@ -85,6 +85,7 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type TiktokPost = {
   id?: string;
   url?: string;
+  cover?: string;
   music?: string;
   author?: string;
   duration?: number;
@@ -100,7 +101,7 @@ type TiktokPost = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294",
+  "query": "https://www.tiktok.com/@nasa/video/7679483952507276558",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tiktok/post/info?${params}`, {
@@ -121,7 +122,7 @@ POST https://api.piloterr.com/v2/tiktok/post/info
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294"}
+{"query": "https://www.tiktok.com/@nasa/video/7679483952507276558"}
 ```
 </details>
 
@@ -131,20 +132,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "7198206283571285294",
-  "url": "https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294",
-  "music": "original sound",
+  "id": "7679483952507276558",
+  "url": "https://www.tiktok.com/@nasa/video/7679483952507276558",
+  "cover": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast5-p-0068-tx/ocDwThfIAHQwqFAEIZ4CAQSeEkIDAE9gRMCABm~tplv-tiktokx-origin.image",
+  "music": "original sound - NASA",
   "author": "example",
-  "duration": 16,
-  "author_url": "https://www.tiktok.com/@oddanimalspecimens",
-  "like_count": 1500000,
-  "save_count": 98003,
-  "view_count": 15100000,
-  "description": "Mouse to Whale Vertebrae - What bone should I do next? How big is a mouse vertebra? How big is a whale vertebrae? A lot bigger, but all v…",
-  "share_count": 13000,
-  "music_author": "Odd Animal Specimens",
-  "published_at": "2023-02-09T17:17:08Z",
-  "comment_count": 4279
+  "duration": 25,
+  "author_url": "https://www.tiktok.com/@nasa",
+  "like_count": 194100,
+  "save_count": 16901,
+  "view_count": 1100000,
+  "description": "A pretty historic day here at NASA 🏅💫",
+  "share_count": 6579,
+  "music_author": "NASA",
+  "published_at": "2026-08-29T16:00:17Z",
+  "comment_count": 2633
 }
 ```
 
@@ -152,20 +154,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `music` | string |  |
-| `author` | string |  |
-| `duration` | integer |  |
-| `author_url` | string |  |
-| `like_count` | integer |  |
-| `save_count` | integer |  |
-| `view_count` | integer |  |
-| `description` | string |  |
-| `share_count` | integer |  |
-| `music_author` | string |  |
-| `published_at` | string |  |
-| `comment_count` | integer |  |
+| `id` | string | Video identifier. |
+| `url` | string | URL of the video. |
+| `cover` | string | Temporary URL of the cover image. |
+| `music` | string | Title of the sound used in the video. |
+| `author` | string | Display name of the author. |
+| `duration` | integer | Length of the video, in seconds. |
+| `author_url` | string | Profile URL of the author. |
+| `like_count` | integer | Number of likes. |
+| `save_count` | integer | Number of times the video was saved. |
+| `view_count` | integer | Number of views. |
+| `description` | string | Caption of the video. |
+| `share_count` | integer | Number of shares. |
+| `music_author` | string | Author of the sound. |
+| `published_at` | string | Publication date and time, UTC. |
+| `comment_count` | integer | Number of comments. |
 
 ## TikTok User Info API
 
@@ -177,8 +180,8 @@ TikTok profile API: get one TikTok profile by handle, @handle or profile URL, wi
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | TikTok handle, @handle, or profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is rejected. |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed profile. Default false. Example: false |
+| `query` | string | ✅ | TikTok handle, @handle or profile URL. A video URL belongs on /v2/tiktok/post/info. A hyphen is rejected. |
+| `return_page_source` | boolean | — | Return the page HTML instead of the parsed profile. Default false. |
 
 ### Python example
 
@@ -191,7 +194,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/tiktok/user/info",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "oddanimalspecimens",
+        "query": "nasa",
     },
     timeout=120,
 )
@@ -209,6 +212,7 @@ type TiktokUserInfo = {
   url?: string;
   name?: string;
   likes?: number;
+  avatar?: string;
   private?: boolean;
   website?: string;
   username?: string;
@@ -220,7 +224,7 @@ type TiktokUserInfo = {
 };
 
 const params = new URLSearchParams({
-  "query": "oddanimalspecimens",
+  "query": "nasa",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/tiktok/user/info?${params}`, {
@@ -241,7 +245,7 @@ POST https://api.piloterr.com/v2/tiktok/user/info
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "oddanimalspecimens"}
+{"query": "nasa"}
 ```
 </details>
 
@@ -255,6 +259,7 @@ Response shape with placeholder values — field names follow the API reference.
   "url": "example",
   "name": "example",
   "likes": 0,
+  "avatar": "example",
   "private": false,
   "website": "example",
   "username": "example",
@@ -270,18 +275,19 @@ Response shape with placeholder values — field names follow the API reference.
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `likes` | integer |  |
-| `private` | boolean |  |
-| `website` | string |  |
-| `username` | string |  |
-| `verified` | boolean |  |
-| `followers` | integer |  |
-| `following` | integer |  |
-| `description` | string |  |
-| `video_count` | integer |  |
+| `id` | string | Account identifier. |
+| `url` | string | Profile URL. |
+| `name` | string | Display name. |
+| `likes` | integer | Total number of likes received. |
+| `avatar` | string | Temporary URL of the profile picture. |
+| `private` | boolean | True for a private account. |
+| `website` | string | Link shown in the bio. |
+| `username` | string | Handle of the account. |
+| `verified` | boolean | True for a verified account. |
+| `followers` | integer | Number of followers. |
+| `following` | integer | Number of accounts followed. |
+| `description` | string | Profile bio. |
+| `video_count` | integer | Number of videos on the profile. |
 
 ## Code examples in other languages
 
@@ -310,7 +316,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — TikTok plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — TikTok plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tiktok-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -326,11 +332,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/tiktok/post/info` **100**, `/v2/tiktok/user/info` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/tiktok/post/info` **100**, `/v2/tiktok/user/info` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=tiktok-scraper) for plans.
 
 ### What data does the TikTok API return?
 
-Each endpoint returns structured JSON: **TikTok Post** — `id`, `url`, `music`, `author`, `duration`, `author_url`; **TikTok User Info** — `id`, `url`, `name`, `likes`, `private`, `website`.
+Each endpoint returns structured JSON: **TikTok Post** — `id`, `url`, `cover`, `music`, `author`, `duration`; **TikTok User Info** — `id`, `url`, `name`, `likes`, `avatar`, `private`.
 
 ### Can I get the raw HTML instead of JSON?
 
@@ -369,20 +375,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=tiktok-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=tiktok-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tiktok-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=tiktok-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>TikTok is a trademark of its respective owner. This repository is not affiliated with or endorsed by TikTok. Examples are released under the MIT license.</sub>

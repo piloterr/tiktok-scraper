@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php post_info.php
 
 $params = http_build_query([
-    'query' => 'https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294',
+    'query' => 'https://www.tiktok.com/@nasa/video/7679483952507276558',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/tiktok/post/info?' . $params);

@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/tiktok/post/info" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.tiktok.com/@oddanimalspecimens/video/7198206283571285294
+  --data-urlencode query=https://www.tiktok.com/@nasa/video/7679483952507276558

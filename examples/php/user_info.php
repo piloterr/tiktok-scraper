@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php user_info.php
 
 $params = http_build_query([
-    'query' => 'oddanimalspecimens',
+    'query' => 'nasa',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/tiktok/user/info?' . $params);
